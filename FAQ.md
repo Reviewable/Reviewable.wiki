@@ -13,3 +13,7 @@ No, not at all.  While every pull request will automatically get a button linkin
 #### Can I mix using GitHub and Reviewable on a PR?
 
 Yes, but the experience won't be optimal.  While comments posted in one will also appear in the other, line comments will turn into top-level comments due to the systems' irreconcilable approaches to line numbering.  Also, Reviewable expects that all participants are using its system for tracking unreviewed files and unresolved comments, so if some people are using GitHub those counters probably won't be right.
+
+#### I have a question you didn't answer.
+
+Please drop by the [chatroom](https://gitter.im/Reviewable/Reviewable) or [email us](mailto:support@reviewable.io) and we'll get it answered right away!
