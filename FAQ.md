@@ -17,7 +17,7 @@ Yes, but the experience won't be optimal.  While comments posted in one will als
 #### What do you do with each of the authorizations you ask for?
 
 Here's how we use the authorizations you grant us:
-- `user:email`:  We may use it to contact you directly in exceptional circumstances (e.g., something wrong with your account, data loss, etc.) or if you requested to be notified (e.g., of an upcoming feature).  All of Reviewable's day-to-day email is sent by GitHub and can be controlled via its notification settings.
+- `user:email`:  We may use it to contact you directly in exceptional circumstances (e.g., something wrong with your account) or if you requested to be notified (e.g., of an upcoming feature).  All of Reviewable's day-to-day email is sent by GitHub and can be controlled via its notification settings.
 - `public_repo`:  We use it to list your public repos, read your source code, and post pull request comments on your behalf.
 - `private_repo`:  We use it to list your private repos, read your source code, and post pull request comments on your behalf.
 - `admin:repo_hook`:  We use it to add or remove an event hook when connecting or disconnecting a repo, so that Reviewable is notified of relevant events (e.g., pull request updates).
