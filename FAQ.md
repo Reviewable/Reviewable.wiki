@@ -24,6 +24,27 @@ Here's how we use the authorizations you grant us:
 
 GitHub also has some [docs on authorization scopes](https://developer.github.com/v3/oauth/#scopes) you can look at.  You can revoke all of these permissions at any time via your [authorized applications](https://github.com/settings/applications) settings page on GitHub.  If you decide to do that, we'd appreciate it if you would disconnect your repos first, though.
 
+#### Can I customize how the source code is displayed?
+
+Sure!  The following options are available:
+- You can resize the window to get either a two column (side-by-side) or single column (unified) diff.
+- You can adjust the margin used to wrap the code by dragging the small triangle near the top right of every file.  The wrapped portion of a line will be italicized.
+- You can set a custom code font in your account settings.  The font must already be installed on your machine and the name must match precisely.  The font size should be specified in CSS format, e.g. 10pt, 1.2em, or 90%.
+- You can set a custom syntax highlighting stylesheet in your account settings.  We use [highlight.js](https://highlightjs.org), so you can either pick one of their [predesigned styles](https://highlightjs.org/static/test.html) from the [styles directory](https://github.com/isagalaev/highlight.js/tree/master/src/styles) or [create your own](http://highlightjs.readthedocs.org/en/latest/css-classes-reference.html).  For example, to use the GitHub style, set the URL to `http://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.2/styles/github.min.css`.  We also have a few extra styles used to highlight tabs, trailing whitespace, and lack of final newline that you can customize:
+```css
+.tab, .no-newline, .trailing {
+  color: #D95C5C;
+}
+
+.tab:before {
+  content: "\00bb\00a0\00a0\00a0";
+}
+
+.no-newline:before {
+  content: "\00a0\20e0\23ce";
+}
+```
+
 #### I have a question you didn't answer.
 
 Please drop by the [chatroom](https://gitter.im/Reviewable/Reviewable) or [email us](mailto:support@reviewable.io) and we'll get it answered right away!
