@@ -29,7 +29,7 @@ GitHub also has some [docs on authorization scopes](https://developer.github.com
 Sure!  The following options are available:
 - You can resize the window to get either a two column (side-by-side) or single column (unified) diff.
 - You can adjust the margin used to wrap the code by dragging the small triangle near the top right of every file.  The wrapped portion of a line will be italicized.
-- You can set a custom code font in your account settings.  The font must already be installed on your machine and the name must match precisely.  The font size should be specified in CSS format, e.g. 10pt, 1.2em, or 90%.
+- You can set a custom code font in your account settings.  The font must be monospace, already be installed on your machine, and the name must match precisely.  The font size should be specified in CSS format, e.g. 10pt, 1.2em, or 90%.
 - You can set a custom syntax highlighting stylesheet in your account settings.  We use [highlight.js](https://highlightjs.org), so you can either pick one of their [predesigned styles](https://highlightjs.org/static/test.html) from the [styles directory](https://github.com/isagalaev/highlight.js/tree/master/src/styles) or [create your own](http://highlightjs.readthedocs.org/en/latest/css-classes-reference.html).  For example, to use the GitHub style, set the URL to `https://cdnjs.cloudflare.com/ajax/libs/highlight.js/8.2/styles/github.min.css`.  We also have a few extra styles used to highlight tabs, trailing whitespace, and lack of final newline that you can customize:
 ```css
 .tab, .no-newline, .trailing {
