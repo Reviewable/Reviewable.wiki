@@ -65,6 +65,9 @@ You can change this to a custom template that uses any of the following variable
 
 Typically you'll want to edit the latest version of the file and that's what you'll have loaded in the editor, so you probably want to use `{{line}}` rather than `{{viewLine}}`.  If you need any other variables for your template, please [let us know](mailto:support@reviewable.io).
 
+Sample templates:
+* TextMate: `txmt://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` (where `/directory/with/repos` is the absolute path to the directory where your git repos live, and assuming that each repo directory is named the same as its repo)
+
 #### I have a question you didn't answer.
 
 Please drop by the [chatroom](https://gitter.im/Reviewable/Reviewable) or [email us](mailto:support@reviewable.io) and we'll get it answered right away!
