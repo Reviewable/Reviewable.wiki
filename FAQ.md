@@ -47,6 +47,24 @@ Sure!  The following options are available:
 }
 ```
 
+#### Can I jump directly from the review to the right place in my favorite editor?
+
+You can, if your editor supports a custom URL scheme for linking to files.  In your account settings you can set a custom template for the line links that appear in the upper-right corner of each discussion.  The default link goes to the file on GitHub and is generated with the following built-in template:
+
+    https://github.com/{{owner}}/{{repo}}/blob/{{viewSha}}/{{path}}#L{{viewLine}}
+
+You can change this to a custom template that uses any of the following variables:
+* `{{owner}}`: the repo owner (or organization) username
+* `{{repo}}`: the repo name
+* `{{pr}}`: the pull request number
+* `{{path}}`: the full path to the file (does *not* start with `/`)
+* `{{sha}}`: the commit sha of the latest revision in this review
+* `{{line}}`: the line number in the latest revision of the file that best represents the original context in which the comment was made
+* `{{viewSha}}`: the commit sha of the revision in which the discussion is currently being displayed
+* `{{viewLine}}`: the line number in the revision in which the discussion is currently being displayed; this is the number that's displayed in the top-right corner of the discussion
+
+Typically you'll want to edit the latest version of the file and that's what you'll have loaded in the editor, so you probably want to use `{{line}}` rather than `{{viewLine}}`.  If you need any other variables for your template, please [let us know](mailto:support@reviewable.io).
+
 #### I have a question you didn't answer.
 
 Please drop by the [chatroom](https://gitter.im/Reviewable/Reviewable) or [email us](mailto:support@reviewable.io) and we'll get it answered right away!
