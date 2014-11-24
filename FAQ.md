@@ -26,6 +26,18 @@ No, not at all.  While every pull request will automatically get a button linkin
 
 Yes, but the experience won't be optimal.  While comments posted in one will also appear in the other, line comments will turn into top-level comments due to the systems' irreconcilable approaches to line numbering.  Also, Reviewable expects that all participants are using its system for tracking unreviewed files and unresolved comments, so if some people are using GitHub those counters probably won't be right.
 
+#### What's the difference between connecting a repo and connecting all my own PRs?
+
+Besides the obvious&mdash;connecting a repo links all PRs in that repo, and connecting your PRs links all PRs you author across all repos&mdash;there are some technical differences as well.  If you connect all your own PRs then Reviewable doesn't get write access to the repo, so:
+- New commits and GitHub comments aren't synced into the review immediately when they're created, but only after somebody loads the review to look at it.  Comments posted via Reviewable are still propagated immediately, though.
+- We may not be able to pin revision commits, so if you use `git rebase` and `git push --force` some of them may get garbage collected and will no longer be accessible in the review.  They'll usually get pinned when the reviewer (with push authority) accesses the review.
+
+Overall, these are minor differences, but if you have that option it's better to connect a repo directly.
+
+#### Does Reviewable support a `git rebase` workflow?
+
+Yes!  You can rebase and force-push, and Reviewable will correctly diff against past revisions even if their commits are no longer in the branch history.  To make sure that those orphaned commits don't eventually get garbage-collected, Reviewable creates git refs for each commit that was snapshotted as a revision in the review.  (This works best if you connect a repo, see the question above.)
+
 #### Can I customize how the source code is displayed?
 
 Sure!  The following options are available:
