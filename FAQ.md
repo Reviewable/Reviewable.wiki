@@ -79,6 +79,12 @@ Your custom URL template can use the following variables:
 
 Typically you'll want to edit the latest version of the file and that's what you'll have loaded in the editor, so you probably want to use `{{line}}` rather than `{{viewLine}}`.  If you need any other variables for your template, please [let us know](mailto:support@reviewable.io).
 
+#### Can I customize the key bindings?
+
+Sure can.  Grab a copy of the [default bindings file](https://reviewable.io/bindings.json) and put it somewhere accessible on the web (like in a [gist](https://gist.github.com)).  Edit to taste: all available commands are listed in the file (though not all are bound by default), and you can use any key combos supported by [Mousetrap](http://craig.is/killing/mice).  If your favorite command isn't listed, please [open an issue](https://github.com/reviewable/reviewable/issues) so we can add it.
+
+When you're done, point Reviewable to your custom bindings file through the corresponding field in your account settings drop-down.  (If you're using a gist, make sure to get the "raw" URL, and consider removing the commit SHA from the path to always point to the latest version.)  Your bindings will be loaded and applied right away, and the cheatsheet updated to reflect them; be sure to check the console if they don't appear to work, as any errors will be printed there.  To load any updates to your file, either reload the page or make a no-op edit to the URL field.
+
 #### I have a question you didn't answer.
 
 Please drop by the [chatroom](https://gitter.im/Reviewable/Reviewable) or [email us](mailto:support@reviewable.io) and we'll get it answered right away!
