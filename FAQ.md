@@ -65,7 +65,8 @@ You can, as long as your favorite editor supports a custom URL scheme for linkin
 
 * GitHub: `https://github.com/{{owner}}/{{repo}}/blob/{{viewSha}}/{{path}}#L{{viewLine}}` is the built-in default that opens GitHub on the exact version of the file you're looking at with the line highlighted.
 * TextMate: `txmt://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}`, where `/directory/with/repos` is the absolute path to the directory where your git repos live, and assuming that each repo directory is named the same as its repo.
-* Sublime Text: it depends on the `subl:` URL handler you're using, but probably very similar to the TextMate template above.
+* Sublime Text: `subl://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install an appropriate URL handler (otherwise like TextMate above).
+* Atom: `atm://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install [Atom Handler](https://github.com/WizardOfOgz/atom-handler) on OS X (otherwise like TextMate above).
 
 Your custom URL template can use the following variables:
 * `{{owner}}`: the repo owner (or organization) username
