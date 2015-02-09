@@ -59,6 +59,18 @@ Sure!  The following options are available:
 }
 ```
 
+If you'd like diff lines with edits to be highlighted in two-column mode (by default, only the deltas are highlighted), you can add the following styles:
+```css
+.two.column.diff .diff.line.edit .left.line.wrapper {
+  background-color: rgba(240, 92, 92, 0.15);
+}
+ 
+.two.column.diff .diff.line.edit .right.line.wrapper {
+  background-color: rgba(91, 220, 114, 0.15);
+}
+```
+Or just set your account's custom stylesheet URL to `https://cdn.rawgit.com/pkaminski/c54ca746b34634488ed9/raw/8d5d6601cd41598efef69a4e4df00ac5097d8360/custom.css`.
+
 #### Can I jump directly from the review to the right place in my favorite editor?
 
 You can, as long as your favorite editor supports a custom URL scheme for linking to files.  In your account settings you can set a custom template for the line links that appear in the upper-right corner of each discussion.  Some sample templates:
