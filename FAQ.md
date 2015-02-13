@@ -18,9 +18,17 @@ Here's how we use the authorizations you grant us:
 
 GitHub also has some [docs on authorization scopes](https://developer.github.com/v3/oauth/#scopes) you can look at.  You can revoke all of these permissions at any time via your [authorized applications](https://github.com/settings/applications) settings page on GitHub.  If you decide to do that, we'd appreciate it if you would disconnect your repos first, though.
 
+#### How do subscriptions work?
+
+A subscription is necessary to create reviews in private organizational repos.  (Public repos and private personal repos don't need a subscription.)  You can change or cancel a subscription at any time with immediate effect, but we will not refund or prorate fees (either up or down).  If you cancel, previously created reviews will continue to be accessible and synchronized with GitHub but no new reviews will be created.  Every subscription gets a 30 day free trial with no credit card required.
+
+Each plan has a maximum number of monthly users.  Rather than forcing you to maintain yet another user list, we count each distinct PR author as a user at the time a review is created and linked to the PR.  This means that once a review has been created, any number of people can view it and participate.  If a new PR author causes a subscription to exceed its user cap, we'll notify you immediately.  If the plan has the flexible overage feature, we'll allow any number of extra users as long as you didn't also exceed your cap in the previous billing cycle.  This should give you time to upgrade your subscription without disruption&mdash;or, if the overage is temporary and you know you'll be back under the cap next month, you can just ignore it.  If your plan doesn't have the flexible overage feature or you did exceed the cap last month, we won't create the review until you either upgrade your subscription or the user count resets at your next billing date.  (We'll continue updating all previously created reviews, though, and keep creating reviews for PR authors that were already counted this month.)
+
+By default, a subscription is organization-wide and allows anybody to create reviews that count towards it, either by connecting a repo or opening a review from the Reviews page.  If your organization is large and you're worried that developers on other teams will cause your subscription to exceed its cap by abusing this privilege, you can reserve this ability for yourself in the subscription panel.  If you do that, only you will be able to connect repos and create reviews&mdash;if others want to do so as well, they'll need to start their own subscription.  Note that even if you exercise this option and connect just one repo, it won't count as "1 user"&mdash;we'll still be counting the number of distinct PR authors towards your cap.
+
 #### If I connect a repo, do I have to use Reviewable for all the PRs?
 
-No, not at all.  While every pull request will automatically get a button linking it to a Reviewable review, you can just ignore it and conduct the review in GitHub (e.g., if the change is very small).  Reviewable will close the review when you close the PR.
+No, not at all.  While every pull request will automatically get a button linking it to a Reviewable review, you can just ignore it and conduct the review in GitHub (e.g., if the change is very small).  Reviewable will close the review when you close the PR.  Note, however, that if it's a private organizational repo covered by a subscription, every PR's author will count against your user cap whether you use the review or not.
 
 #### Can I mix using GitHub and Reviewable on a PR?
 
