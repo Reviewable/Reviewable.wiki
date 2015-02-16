@@ -79,6 +79,8 @@ If you'd like diff lines with edits to be highlighted in two-column mode (by def
 ```
 Or just set your account's custom stylesheet URL to `https://cdn.rawgit.com/pkaminski/c54ca746b34634488ed9/raw/8d5d6601cd41598efef69a4e4df00ac5097d8360/custom.css`.
 
+If your favorite language is not one of the 120+ that have syntax highlighting, you can open an issue with [highlight.js](https://highlightjs.org/) or even contribute a language-specific module to the project yourself.
+
 #### Can I jump directly from the review to the right place in my favorite editor?
 
 You can, as long as your favorite editor supports a custom URL scheme for linking to files.  In your account settings you can set a custom template for the line links that appear in the upper-right corner of each discussion.  Some sample templates:
