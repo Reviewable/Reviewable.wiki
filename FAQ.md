@@ -34,6 +34,12 @@ No, not at all.  While every pull request will automatically get a button linkin
 
 Yes, but the experience won't be optimal.  While comments posted in one will also appear in the other, line comments will turn into top-level comments due to the systems' irreconcilable approaches to line numbering.  Also, Reviewable expects that all participants are using its system for tracking unreviewed files and unresolved comments, so if some people are using GitHub those counters probably won't be right.
 
+#### How does connecting my PRs in all repos work?
+
+If you toggle on "My PRs in any public repo" (or "My PRs in any private repo"), Reviewable will regularly scan your public (or private) PRs and create reviews for them.  This can be useful to connect reviews to all your open source contributions, or if only a subset of the users of an organization's private repo want to use Reviewable.
+
+One big caveat about connecting your PRs in private repos:  this will only work if the relevant repo has an active subscription at the time the PR is created.  If no subscription is found, you'll get a warning email, the review won't be created, and Reviewable **will not try again**.  If a subscription is added later you'll need to create the review manually by clicking on the PR in your dashboard.
+
 #### What's the difference between connecting a repo and connecting all my own PRs?
 
 Besides the obvious&mdash;connecting a repo links all PRs in that repo, and connecting your PRs links all PRs you author across all repos&mdash;there are some technical differences as well.  If you connect all your own PRs then Reviewable doesn't get write access to the repo, so:
