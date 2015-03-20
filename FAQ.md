@@ -1,6 +1,6 @@
 #### Why do you ask for write access to my repos!?
 
-Sorry about that&mdash;we swear we'll never muck around with your code.  We do need read access to your repo to compute all those lovely diffs, though, and unfortunately GitHub's [permission scopes](https://developer.github.com/v3/oauth/#scopes) don't distinguish between read and read/write access.  Also, we post pull request comments on your behalf, which GitHub considers as "writing to the repo".
+Sorry about that&mdash;we swear we'll never muck around with your code.  We do need read access to your repo to compute all those lovely diffs, though, and unfortunately GitHub's [permission scopes](https://developer.github.com/v3/oauth/#scopes) don't distinguish between read and read/write access.  Also, we post pull request comments on your behalf, which GitHub considers as "writing to the repo", and give you the option to merge a pull request once the review is complete.
 
 #### Do you keep my private source code secure?
 
@@ -11,8 +11,8 @@ If you need more details about our security architecture or have any other conce
 #### What do you do with each of the authorizations you ask for?
 
 Here's how we use the authorizations you grant us:
-- `public_repo`:  We use it to post pull request comments on your behalf.
-- `repo`:  We use it to list your private repos and organizations, read source code (only in the browser), read pull request metadata and comments, and post pull request comments on your behalf.
+- `public_repo`:  We use it to post pull request comments on your behalf, merge pull requests and delete branches when you ask us to, and pin revision commits in the repo so they don't disappear if you rebase.
+- `repo`:  We use it to list your private repos and organizations, read source code (only in the browser), read pull request metadata and comments, post pull request comments on your behalf, merge pull requests and delete branches when you ask us to, and pin revision commits in the repo so they don't disappear if you rebase.
 - `admin:repo_hook`:  We use it to add or remove an event hook when connecting or disconnecting a repo, so that Reviewable is notified of relevant events (e.g., pull request updates).
 - `user:email`:  We may use it to contact you directly in exceptional circumstances (e.g., something wrong with your account) or if you requested to be notified (e.g., of an upcoming feature).  All of Reviewable's day-to-day email is sent via GitHub and can be controlled via its notification settings.
 
