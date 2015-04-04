@@ -114,6 +114,10 @@ Sure can.  Grab a copy of the [default bindings file](https://reviewable.io/bind
 
 When you're done, point Reviewable to your custom bindings file through the corresponding field in your account settings drop-down.  (If you're using a gist, make sure to get the "raw" URL, and consider removing the commit SHA from the path to always point to the latest version.)  Your bindings will be loaded and applied right away, and the cheatsheet updated to reflect them; be sure to check the console if they don't appear to work, as any errors will be printed there.  To load any updates to your file, either reload the page or make a no-op edit to the URL field.
 
+#### How do I tell Reviewable that a file is generated and should not be reviewed?
+
+Reviewable will automatically detect many kinds of generated files and hide the diff by default.  If you'd like to add a new common pattern (based either on the filename or the contents of the file), please [let us know](mailto:support@reviewable.io?subject=New+generated+file+pattern).  If your generated files are specific to your project, you can instead tweak your build to insert the exact text `GENERATED FILE DO NOT EDIT` as a comment on a line by itself into the generated file.  (There can be up to 4 additional characters on the line before and after the marker text.  We have this restriction so that Reviewable doesn't accidentally consider your build script as generated itself!)
+
 #### I have a question you didn't answer.
 
 Please drop by the [chatroom](https://gitter.im/Reviewable/Reviewable) or [email us](mailto:support@reviewable.io) and we'll get it answered right away!
