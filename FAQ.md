@@ -40,10 +40,10 @@ If you toggle on "My PRs in any public repo" (or "My PRs in any private repo"), 
 
 One big caveat about connecting your PRs in private repos:  this will only work if the relevant repo has an active subscription at the time the PR is created.  If no subscription is found, you'll get a warning email, the review won't be created, and Reviewable **will not try again**.  If a subscription is added later you'll need to create the review manually by clicking on the PR in your dashboard.
 
-#### What's the difference between connecting a repo and connecting all my own PRs?
+#### What's the difference between connecting a repo and connecting all my own PRs, or not connecting anything?
 
-Besides the obvious&mdash;connecting a repo links all PRs in that repo, and connecting your PRs links all PRs you author across all repos&mdash;there are some technical differences as well.  If you connect all your own PRs then Reviewable doesn't get write access to the repo, so:
-- New commits and GitHub comments aren't synced into the review immediately when they're created, but only after somebody loads the review to look at it.  Comments posted via Reviewable are still propagated immediately, though.
+Besides the obvious&mdash;connecting a repo links all PRs in that repo, and connecting your PRs links all PRs you author across all repos&mdash;there are some technical differences as well.  If you connect all your own PRs or do ad-hoc reviews then Reviewable doesn't get write access to the repo, so:
+- New commits, GitHub comments, labels, and the PR assignee aren't synced into the review immediately when they're created, but only after somebody loads the review to look at it.  Comments posted via Reviewable are still propagated immediately, though.
 - We may not be able to pin revision commits, so if you use `git rebase` and `git push --force` some of them may get garbage collected and will no longer be accessible in the review.  They'll usually get pinned when the reviewer (with push authority) accesses the review.
 
 Overall, these are minor differences, but if you have that option it's better to connect a repo directly.
