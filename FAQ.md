@@ -95,6 +95,7 @@ You can, as long as your favorite editor supports a custom URL scheme for linkin
 * TextMate: `txmt://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}`, where `/directory/with/repos` is the absolute path to the directory where your git repos live, and assuming that each repo directory is named the same as its repo.
 * Sublime Text: `subl://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install an appropriate URL handler (otherwise like TextMate above).
 * Atom: `atm://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install [Atom Handler](https://github.com/WizardOfOgz/atom-handler) on OS X (otherwise like TextMate above).
+* Eclipse: `openineclipse://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install the [OpenInEclipse](https://gist.github.com/uncreative/1100212) script on OS X.  If you know of solutions for Linux or Windows please [let us know](mailto:support@reviewable.io?subject=Open+files+in+Eclipse)!
 
 Your custom URL template can use the following variables:
 * `{{owner}}`: the repo owner (or organization) username
