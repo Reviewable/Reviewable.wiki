@@ -74,17 +74,7 @@ Sure!  The following options are available:
 }
 ```
 
-If you'd like diff lines with edits to be highlighted in two-column mode (by default, only the deltas are highlighted), you can add the following styles:
-```css
-.two.column.diff .diff.line.edit .left.line.wrapper {
-  background-color: rgba(240, 92, 92, 0.15);
-}
- 
-.two.column.diff .diff.line.edit .right.line.wrapper {
-  background-color: rgba(91, 220, 114, 0.15);
-}
-```
-Or just set your account's custom stylesheet URL to `https://cdn.rawgit.com/pkaminski/c54ca746b34634488ed9/raw/8d5d6601cd41598efef69a4e4df00ac5097d8360/custom.css`.
+If you'd like diff lines with edits to be highlighted in two-column mode (by default, only the deltas are highlighted), you can add the styles from this [gist](https://gist.github.com/pkaminski/2922da3d58f76a8ed7bf), or just set your account's custom stylesheet URL to `https://rawgit.com/pkaminski/2922da3d58f76a8ed7bf/raw/highlight_lines_in_two_columns.css`.
 
 If your favorite language is not one of the 120+ that have syntax highlighting, you can open an issue with [highlight.js](https://highlightjs.org/) or even contribute a language-specific module to the project yourself.
 
