@@ -112,6 +112,84 @@ When you're done, point Reviewable to your custom bindings file through the corr
 
 Reviewable will automatically detect many kinds of generated files and hide the diff by default.  If you'd like to add a new common pattern (based either on the filename or the contents of the file), please [let us know](mailto:support@reviewable.io?subject=New+generated+file+pattern).  If your generated files are specific to your project, you can instead tweak your build to insert the exact text `GENERATED FILE DO NOT EDIT` as a comment on a line by itself into the generated file.  (There can be up to 4 additional characters on the line before and after the marker text.  We have this restriction so that Reviewable doesn't accidentally consider your build script as generated itself!)
 
+#### Can I customize what makes a review complete?
+
+Yup, you can&mdash;quite extensively at that.  If you're a repo admin you can click on the small gear icon next to the current state of any review (in the "checks" dropdown) and you'll be able to write a code snippet to implement your custom rule.  Your code will be given the current state of the review and return an object that looks like this:
+
+```javascript
+{completed: false, description: '2 of 5 files reviewed'}
+```
+
+The `review` variable is predefined, and holds a bunch of information about the state of the review.  All timestamps are in milliseconds since the epoch, and all lists are ordered chronologically (when meaningful).  It looks like this:
+
+```javascript
+{
+  summary: {
+    lastRevision: 'r1',             // The key of the last revision
+    numUnresolvedDiscussions: 1,    // The number of unresolved discussions
+    numFiles: 1,                    // Total number of active files in the review
+    numUnreviewedFiles: 1,          // Number of files not reviewed by anyone at latest revision
+    numFilesReviewedByAtLeast: [1]  // Number of files reviewed by at least N people (as index)
+      // e.g., numFilesReviewedByAtLeast[2] is the number of file reviewed by at least 2 people
+  },
+  pullRequest: {
+    author: {username: 'pkaminski'},
+    assignee: null,
+    number: 44,
+    numCommits: 3,
+    target: {owner: 'pkaminski', repo: 'sample', branch: 'work'},
+    source: {owner: 'pkaminski', repo: 'sample', branch: 'pkaminski-patch-9'}
+  },
+  revisions: [  // List of all revisions, in chronological order
+    {
+      key: 'r1',
+      snapshotTimestamp: 1436825047000,  // When this revision was snapshotted (missing if provisional)
+      commitSha: '435ae39a89e6992c9ed72fd154bc3c45290d8a97',
+      baseCommitSha: '3cd017d236fe9174ab22b4a80fefb323dbefb50f',
+      commits: [
+        {sha: '435ae39a89e6992c9ed72fd154bc3c45290d8a97', timestamp: 1436825047000}
+      ]
+    }
+  ],
+  labels: [  // List of all labels applied to the pull request
+    'Comments only in Reviewable'
+  ],
+  sentiments: [  // List of sentiments (currently just space-separated emojis) lifted from comments
+    {username: 'pkaminski', emojis: 'lgtm shipit', timestamp: 1449045103897}
+  ],
+  discussions: [  // List of the discussions in the review (metadata only)
+    {
+      numMessages: 1,
+      resolved: false,  // Whether the overall discussion is resolved
+      participants: [
+        {
+          username: 'pkaminski',
+          resolved: true  // Whether this participant has acknowledged the discussion
+        }
+      ],
+      target: {  // Target file location; the top-level discussion doesn't have a target
+        file: 'LICENSE', revision: 'r1', base: false, line: 4
+      }
+    }
+  ],
+  files: [  // List of files in the review
+    {
+      path: 'LICENSE',
+      'revisions': [  // List of the revisions where this file was changed
+        {
+          'key': 'r1',
+          'reviewers': [  // List of users who marked file as reviewed at this revision
+            {username: 'somebody'}
+          ]
+        }
+      ]
+    }
+  ]
+}
+```
+
+If you find that you'd like more data [please ask](https://github.com/reviewable/reviewable/issues/new) and we'll see what we can do.
+
 #### I have a question you didn't answer.
 
 Please drop by the [chatroom](https://gitter.im/Reviewable/Reviewable) or [email us](mailto:support@reviewable.io) and we'll get it answered right away!
