@@ -114,7 +114,11 @@ Reviewable will automatically detect many kinds of generated files and hide the 
 
 #### Can I customize what makes a review complete?
 
-Yup, you can&mdash;quite extensively at that.  If you're a repo admin you can click on the small gear icon next to the current state of any review (in the "checks" dropdown) and you'll be able to write a code snippet to implement your custom rule.  Your code will be given the current state of the review and return an object that looks like this:
+Yup, you can&mdash;quite extensively at that.  If you're a repo admin you can click on the small gear icon next to the current state of any review (in the "checks" dropdown) and you'll be able to write a code snippet to implement your custom rule.
+
+[[configure_completion.png]]
+
+You'll see code that replicates Reviewable's default algorithm and you can select among a few other examples from a dropdown menu (including one that enforces "explicit LGTM" semantics).  Your code will be given the current state of the review and return an object that looks like this:
 
 ```javascript
 {completed: false, description: '2 of 5 files reviewed'}
