@@ -88,7 +88,7 @@ You can, as long as your favorite editor supports a custom URL scheme for linkin
 * Sublime Text: `subl://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install an appropriate URL handler (otherwise like TextMate above).
 * Emacs: `emacs://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install the [Emacs URL Handler](https://github.com/typester/emacs-handler) for OS X.  If you know of solutions for Linux or Windows please [let us know](mailto:support@reviewable.io?subject=Open%20files%20in%20Emacs)!
 * Atom: `atm://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install [Atom Handler](https://github.com/WizardOfOgz/atom-handler) on OS X (otherwise like TextMate above).
-* Eclipse: `openineclipse://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install the [OpenInEclipse](https://gist.github.com/uncreative/1100212) script on OS X.  If you know of solutions for Linux or Windows please [let us know](mailto:support@reviewable.io?subject=Open%20files%20in%20Eclipse)!
+* Eclipse: `openineclipse://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install the [OpenInEclipse](https://gist.github.com/uncreative/1100212) script on OS X or [follow these instructions](https://gist.github.com/jGleitz/cf9df461698f4e133cef) on Linux.  If you know of solutions for Windows please [let us know](mailto:support@reviewable.io?subject=Open%20files%20in%20Eclipse)!
 
 Your custom URL template can use the following variables:
 * `{{owner}}`: the repo owner (or organization) username
