@@ -44,7 +44,7 @@ One big caveat about connecting your PRs in private repos:  this will only work 
 #### What's the difference between connecting a repo and connecting all my own PRs, or not connecting anything?
 
 Besides the obvious&mdash;connecting a repo links all PRs in that repo, and connecting your PRs links all PRs you author across all repos&mdash;there are some technical differences as well.  If you connect all your own PRs or do ad-hoc reviews then Reviewable doesn't get write access to the repo, so:
-- New commits, GitHub comments, labels, and the PR assignee aren't synced into the review immediately when they're created, but only after somebody loads the review to look at it.  Comments posted via Reviewable are still propagated immediately, though.
+- New commits, GitHub comments, labels, and the PR assignee aren't synced into the review immediately when they're updated, but only after somebody loads the review to look at it.  This is especially noticeable in the review dashboard, since it will show stale data for those reviews.  Comments posted via Reviewable are still propagated immediately, though.
 - Review status checks are not posted to the PR, since Reviewable isn't subscribed to repo events and couldn't make timely updates.
 - We may not be able to pin revision commits, so if you use `git rebase` and `git push --force` some of them may get garbage collected and will no longer be accessible in the review.  They'll usually get pinned when the reviewer (with push authority) accesses the review.
 
