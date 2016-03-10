@@ -47,6 +47,7 @@ Besides the obvious&mdash;connecting a repo links all PRs in that repo, and conn
 - New commits, GitHub comments, labels, and the PR assignee aren't synced into the review immediately when they're updated, but only after somebody loads the review to look at it.  This is especially noticeable in the review dashboard, since it will show stale data for those reviews.  Comments posted via Reviewable are still propagated immediately, though.
 - Review status checks are not posted to the PR, since Reviewable isn't subscribed to repo events and couldn't make timely updates.
 - We may not be able to pin revision commits, so if you use `git rebase` and `git push --force` some of them may get garbage collected and will no longer be accessible in the review.  They'll usually get pinned when the reviewer (with push authority) accesses the review.
+- If you set multiple assignees for a PR, Reviewable might not be able to immediately update the PR description to reflect this.
 
 Overall, these are minor differences, but if you have that option it's better to connect a repo directly.
 
