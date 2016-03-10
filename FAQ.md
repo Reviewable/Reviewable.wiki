@@ -55,6 +55,16 @@ Overall, these are minor differences, but if you have that option it's better to
 
 Yes!  You can rebase and force-push, and Reviewable will correctly diff against past revisions even if their commits are no longer in the branch history.  To make sure that those orphaned commits don't eventually get garbage-collected, Reviewable creates git refs for each commit that was snapshotted as a revision in the review.  (This works best if you connect a repo, see the question above.)
 
+#### Can I just review a commit directly?
+
+No.  Because Reviewable doesn't actually clone your repo it relies on a bunch of GitHub APIs that are only available for pull requests, so it can't operate directly on raw commits.
+
+#### Why don't Reviewable comments show up inline in GitHub and vice-versa?
+
+To be blunt: GitHub's model for comment placement is poor, and conforming to it would invalidate many of Reviewable's best features.
+
+Specifically, GitHub has two types of inline comments: pull request (PR) comments and commit comments.  PR comments are assigned to lines based on the raw `git` diffs between two commits.  Reviewable doesn't use these diffs, making mapping locations hard (see [this issue](https://github.com/Reviewable/Reviewable/issues/14)), and can place comments on lines that don't appear in the diffs.  Also, comments placed on negative delta lines in GitHub don't actually record sufficient information to figure out what line they're really on!  Commit comments share most of those limitations, and also disappear from the PR if the branch is rebased.  Finally, it's impossible to post either kind of comment without triggering a notification email for each and every comment, which would defeat Reviewable's comment batching feature.
+
 #### Can I customize how the source code is displayed?
 
 Sure!  The following options are available:
