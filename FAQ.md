@@ -149,7 +149,6 @@ The `review` variable is predefined, and holds a bunch of information about the 
   },
   pullRequest: {
     author: {username: 'pkaminski'},
-    assignee: {username: 'pkaminski-test'},  // deprecated, please use assignees below instead
     assignees: [{username: 'pkaminski-test'}, {username: 'mdevs5531'}],
     number: 44,
     numCommits: 3,
