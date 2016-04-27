@@ -45,6 +45,7 @@ One big caveat about connecting your PRs in private repos:  this will only work 
 
 Besides the obvious&mdash;connecting a repo links all PRs in that repo, and connecting your PRs links all PRs you author across all repos&mdash;there are some technical differences as well.  If you connect all your own PRs or do ad-hoc reviews then Reviewable doesn't get write access to the repo, so:
 - New commits, GitHub comments, labels, and the PR assignee aren't synced into the review immediately when they're updated, but only after somebody loads the review to look at it.  This is especially noticeable in the review dashboard, since it will show stale data for those reviews.  Comments posted via Reviewable are still propagated immediately, though.
+- Assignee and label directives in GitHub and emailed comments won't be applied until somebody loads the review to look at it.
 - Review status checks are not posted to the PR, since Reviewable isn't subscribed to repo events and couldn't make timely updates.
 - We may not be able to pin revision commits, so if you use `git rebase` and `git push --force` some of them may get garbage collected and will no longer be accessible in the review.  They'll usually get pinned when the reviewer (with push authority) accesses the review.
 - If you set multiple assignees for a PR, Reviewable might not be able to immediately update the PR description to reflect this.
@@ -64,6 +65,14 @@ No.  Because Reviewable doesn't actually clone your repo it relies on a bunch of
 To be blunt: GitHub's model for comment placement is poor, and conforming to it would invalidate many of Reviewable's best features.
 
 Specifically, GitHub has two types of inline comments: pull request (PR) comments and commit comments.  PR comments are assigned to lines based on the raw `git` diffs between two commits.  Reviewable doesn't use these diffs, making mapping locations hard (see [this issue](https://github.com/Reviewable/Reviewable/issues/14)), and can place comments on lines that don't appear in the diffs.  Also, comments placed on negative delta lines in GitHub don't actually record sufficient information to figure out what line they're really on!  Commit comments share most of those limitations, and also disappear from the PR if the branch is rebased.  Finally, it's impossible to post either kind of comment without triggering a notification email for each and every comment, which would defeat Reviewable's comment batching feature.
+
+#### Can I reply to Reviewable comments by email?
+
+Yes, Reviewable will do its best to parse incoming messages and split them up into the appropriate comment threads.  This only works well if you leave all the separators and comment links in place, though, so be sure not to mangle the quoted message too much when replying.  Quoted chunks will be shown in Reviewable if they're intermixed with your reply, and elided otherwise (whether top- or bottom-quoted).  Any parts of the message that can't be conclusively tied to a specific discussion will show up in a top-level comment instead.
+
+You can also reply with the single word `acknowledge` (or `ack`) to simulate clicking the acknowledge button in Reviewable, or include an updated disposition in your reply (`discussing`, `satisfied`, or `blocking`, on a line by itself) -- these are all case-insensitive.  Reviewable's label and assignee directives (`+label`, `-label`, `+@username`, `-@username`) will also work, but there's no autocomplete so be careful to spell things correctly!  You'll get a warning email for misspelled usernames, but not for labels/milestones since false positives are too common there.
+
+Note that if the repo is not connected then directives won't take effect until somebody visits the review in Reviewable, and that editing directives in a previously sent message won't work either.
 
 #### Can I customize how the source code is displayed?
 
