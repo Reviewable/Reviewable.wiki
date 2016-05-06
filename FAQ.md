@@ -101,14 +101,15 @@ If your favorite language is not one of the 120+ that have syntax highlighting, 
 
 #### Can I jump directly from the review to the right place in my favorite editor?
 
-You can, as long as your favorite editor supports a custom URL scheme for linking to files.  In your account settings you can set a custom template for the line links that appear in the upper-right corner of each discussion.  Some sample templates:
+You can, as long as your favorite editor supports a custom URL scheme for linking to files.  In your account settings you can set a custom template for the line links that appear in the upper-right corner of each discussion.  Some sample templates that assume `/directory/with/repos` is the absolute path to the directory where your git repos live, and each repo directory is named the same as its repo:
 
 * GitHub: `https://github.com/{{owner}}/{{repo}}/blob/{{viewSha}}/{{path}}#L{{viewLine}}` is the built-in default that opens GitHub on the exact version of the file you're looking at with the line highlighted.
-* TextMate: `txmt://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}`, where `/directory/with/repos` is the absolute path to the directory where your git repos live, and assuming that each repo directory is named the same as its repo.
-* Sublime Text: `subl://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install an appropriate URL handler (otherwise like TextMate above).
+* TextMate: `txmt://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}`.
+* Sublime Text: `subl://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install an appropriate URL handler.
 * Emacs: `emacs://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install the [Emacs URL Handler](https://github.com/typester/emacs-handler) for OS X.  If you know of solutions for Linux or Windows please [let us know](mailto:support@reviewable.io?subject=Open%20files%20in%20Emacs)!
-* Atom: `atm://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install [Atom Handler](https://github.com/WizardOfOgz/atom-handler) on OS X (otherwise like TextMate above).
+* Atom: `atm://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install [Atom Handler](https://github.com/WizardOfOgz/atom-handler) on OS X.
 * Eclipse: `openineclipse://open?url=file:///directory/with/repos/{{repo}}/{{path}}&line={{line}}` if you install the [OpenInEclipse](https://gist.github.com/uncreative/1100212) script on OS X or [follow these instructions](https://gist.github.com/jGleitz/cf9df461698f4e133cef) on Linux.  If you know of solutions for Windows please [let us know](mailto:support@reviewable.io?subject=Open%20files%20in%20Eclipse)!
+* IntelliJ IDEA, Android Studio, PyCharm, PHPStorm: `idea://open?file=/directory/with/repos/{{repo}}/{{path}}&line={{line}}` (or replace `idea:` with `pycharm:`, `phpstorm:`&mdash;check your docs for the scheme specific to your editor flavor).  Should work on OS X, not sure about other platforms.
 
 Your custom URL template can use the following variables:
 * `{{owner}}`: the repo owner (or organization) username
