@@ -189,7 +189,8 @@ The `review` variable is predefined, and holds a bunch of information about the 
       participants: [
         {
           username: 'pkaminski',
-          resolved: true  // Whether this participant has acknowledged the discussion
+          disposition: 'discussing',  // Participant's current disposition
+          resolved: true  // False if this participant is blocking resolution
         }
       ],
       target: {  // Target file location; the top-level discussion doesn't have a target
