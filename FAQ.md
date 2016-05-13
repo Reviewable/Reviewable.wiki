@@ -14,6 +14,7 @@ Here's how we use the authorizations you grant us:
 - `public_repo`:  We use it to post pull request comments on your behalf, merge pull requests and delete branches when you ask us to, and pin revision commits in the repo so they don't disappear if you rebase.
 - `repo`:  We use it to list your private repos and organizations, read source code (only in the browser), read pull request metadata and comments, post pull request comments on your behalf, merge pull requests and delete branches when you ask us to, and pin revision commits in the repo so they don't disappear if you rebase.
 - `admin:repo_hook`:  We use it to add or remove an event hook when connecting or disconnecting a repo, so that Reviewable is notified of relevant events (e.g., pull request updates).
+- `admin:org_hook`: We use it to add or remove an event hook when subscribing to or unsubscribing from a plan, so that Reviewable is notified of relevant events (e.g., organization membership changes).
 - `read:org`:  We use it to get a list of the organizations that you're a member of, even if your membership is private.  It also allows us to get a list of all the repos you're granted access to as an organization member.
 - `user:email`:  We may use it to contact you directly in exceptional circumstances (e.g., something wrong with your account) or if you requested to be notified (e.g., of an upcoming feature).  All of Reviewable's day-to-day email is sent via GitHub and can be controlled via its notification settings.
 
