@@ -223,7 +223,7 @@ The `review` variable is predefined, and holds a bunch of information about the 
 
 If you find that you'd like more data [please ask](https://github.com/reviewable/reviewable/issues/new) and we'll see what we can do.
 
-Your code will be executed on AWS Lambda, isolated on a per-repo basis to ensure safety and security.
+Your code will be executed on AWS Lambda in NodeJS 4.3.x with Lodash 3.x bound to `_`, and isolated on a per-repo basis to ensure safety and security.
 
 #### I have a question you didn't answer.
 
