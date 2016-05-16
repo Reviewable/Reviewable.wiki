@@ -143,7 +143,13 @@ Yup, you can&mdash;quite extensively at that.  If you're a repo admin you can cl
 You'll see code that replicates Reviewable's default algorithm and you can select among a few other examples from a dropdown menu (including one that enforces "explicit LGTM" semantics).  Your code will be given the current state of the review and return an object that looks like this:
 
 ```javascript
-{completed: false, description: '2 of 5 files reviewed'}
+{
+  completed: false,                      // whether review is complete
+  description: '2 of 5 files reviewed',  // full description of current status
+  shortDescription: '2 files left',      // optional short description (to fit into 50 chars)
+  // optionally, users whose action is needed to advance the review; will be appended to description
+  pendingReviewers: [ {username: 'pkaminski'} ]
+}
 ```
 
 The `review` variable is predefined, and holds a bunch of information about the state of the review.  All timestamps are in milliseconds since the epoch, and all lists are ordered chronologically (when meaningful).  It looks like this:
