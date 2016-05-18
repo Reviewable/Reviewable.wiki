@@ -18,7 +18,7 @@ Here's how we use the authorizations you grant us:
 - `read:org`:  We use it to get a list of the organizations that you're a member of, even if your membership is private.  It also allows us to get a list of all the repos you're granted access to as an organization member.
 - `user:email`:  We may use it to contact you directly in exceptional circumstances (e.g., something wrong with your account) or if you requested to be notified (e.g., of an upcoming feature).  All of Reviewable's day-to-day email is sent via GitHub and can be controlled via its notification settings.
 
-GitHub also has some [docs on authorization scopes](https://developer.github.com/v3/oauth/#scopes) you can look at.  You can revoke all of these permissions at any time via your [authorized applications](https://github.com/settings/applications) settings page on GitHub.  If you decide to do that, we'd appreciate it if you would disconnect your repos first, though.
+GitHub's authorization scopes are pretty coarse, and cannot be constrained to specific organizations&mdash;sorry!  GitHub also has some [docs on authorization scopes](https://developer.github.com/v3/oauth/#scopes) you can look at.  You can revoke all of these permissions at any time via your [authorized applications](https://github.com/settings/applications) settings page on GitHub.  If you decide to do that, we'd appreciate it if you would disconnect your repos first, though.
 
 #### How do subscriptions work?
 
