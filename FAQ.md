@@ -148,7 +148,12 @@ You'll see code that replicates Reviewable's default algorithm and you can selec
   description: '2 of 5 files reviewed',  // full description of current status
   shortDescription: '2 files left',      // optional short description (to fit into 50 chars)
   // optionally, users whose action is needed to advance the review; will be appended to description
-  pendingReviewers: [ {username: 'pkaminski'} ]
+  pendingReviewers: [ {username: 'pkaminski'} ],
+  // optionally, per-file per-revision flags to override reviewed status (defaults to reviewers.length >= 1)
+  // (it's OK to just augment the input files structured with reviewed flags and return the whole thing here)
+  files: [
+    {path: 'LICENSE', revisions: [key: 'r1', reviewed: true]}
+  ]
 }
 ```
 
@@ -208,10 +213,10 @@ The `review` variable is predefined, and holds a bunch of information about the 
   files: [  // List of files in the review
     {
       path: 'LICENSE',
-      'revisions': [  // List of the revisions where this file was changed
+      revisions: [  // List of the revisions where this file was changed
         {
-          'key': 'r1',
-          'reviewers': [  // List of users who marked file as reviewed at this revision
+          key: 'r1',
+          reviewers: [  // List of users who marked file as reviewed at this revision
             {username: 'somebody'}
           ]
         }
