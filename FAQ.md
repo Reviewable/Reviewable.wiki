@@ -50,6 +50,7 @@ Besides the obvious&mdash;connecting a repo links all PRs in that repo, and conn
 - Review status checks are not posted to the PR, since Reviewable isn't subscribed to repo events and couldn't make timely updates.
 - We may not be able to pin revision commits, so if you use `git rebase` and `git push --force` some of them may get garbage collected and will no longer be accessible in the review.  They'll usually get pinned when the reviewer (with push authority) accesses the review.
 - If you set multiple assignees for a PR, Reviewable might not be able to immediately update the PR description to reflect this.
+- Reviewable may not be able to reliably detect and apply your branch protection settings.
 
 Overall, these are minor differences, but if you have that option it's better to connect a repo directly.
 
