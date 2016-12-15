@@ -132,7 +132,11 @@ When you're done, point Reviewable to your custom bindings file through the corr
 
 #### How do I tell Reviewable that a file is generated and should not be reviewed?
 
-Reviewable will automatically detect many kinds of generated files and hide the diff by default.  If you'd like to add a new common pattern (based either on the filename or the contents of the file), please [let us know](mailto:support@reviewable.io?subject=New+generated+file+pattern).  If your generated files are specific to your project, you can instead tweak your build to insert the exact text `GENERATED FILE DO NOT EDIT` as a comment on a line by itself into the generated file.  (There can be up to 4 additional characters on the line before and after the marker text.  We have this restriction so that Reviewable doesn't accidentally consider your build script as generated itself!)
+Reviewable will automatically detect many kinds of generated files and hide the diff by default.  If you'd like to add a new common pattern (based either on the filename or the contents of the file), please [let us know](mailto:support@reviewable.io?subject=New+generated+file+pattern).  If your generated files are specific to your project, you have two options:
+
+1. You can tweak your build to insert the exact text `GENERATED FILE DO NOT EDIT` as a comment on a line by itself into the generated file.  (There can be up to 4 additional characters on the line before and after the marker text.  We have this restriction so that Reviewable doesn't accidentally consider your build script as generated itself!)
+
+2. You can use [`.gitattributes`](https://git-scm.com/docs/gitattributes) files checked into your repo to control diffing.  These files hold glob patterns like `.gitignore`, but you can also add space-separated attributes on each line.  Reviewable recognized the attributes `-diff` (suppress diffing), `diff` (force diffing), and `diff=<language>` (force diffing with the given language highlighting, or suppress diffing if language not supported).
 
 #### Can I customize what makes a review complete?
 
