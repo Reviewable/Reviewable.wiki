@@ -185,6 +185,7 @@ The `review` variable is predefined, and holds a bunch of information about the 
     {
       key: 'r1',
       snapshotTimestamp: 1436825047000,  // When this revision was snapshotted (missing if provisional)
+      obsolete: false,
       commitSha: '435ae39a89e6992c9ed72fd154bc3c45290d8a97',
       baseCommitSha: '3cd017d236fe9174ab22b4a80fefb323dbefb50f',
       commits: [
@@ -220,6 +221,7 @@ The `review` variable is predefined, and holds a bunch of information about the 
       revisions: [  // List of the revisions where this file was changed
         {
           key: 'r1',
+          obsolete: false,
           reviewers: [  // List of users who marked file as reviewed at this revision
             {username: 'somebody'}
           ]
