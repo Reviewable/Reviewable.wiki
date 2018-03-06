@@ -175,7 +175,14 @@ The `review` variable is predefined, and holds a bunch of information about the 
   },
   pullRequest: {
     author: {username: 'pkaminski'},
-    assignees: [{username: 'pkaminski-test'}, {username: 'mdevs5531'}],
+    assignees: [
+      // A user is participating iff they commented or reviewed a file.
+      {username: 'pkaminski-test', participating: true},
+      {username: 'mdevs5531', participating: false}
+    ],
+    requestedReviewers: [
+      {username: 'pkaminski-test', participating: true}
+    ],
     number: 44,
     numCommits: 3,
     target: {owner: 'pkaminski', repo: 'sample', branch: 'work'},
