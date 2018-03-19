@@ -4,7 +4,8 @@ Sorry about that&mdash;we swear we'll never muck around with your code.  We do n
 
 #### Do you keep my private source code secure?
 
-You bet!  First, we never store your source code on our servers&mdash;the client fetches it directly from GitHub into the browser over a secure HTTPS connection.  The only data we store on our servers are comments (including drafts), pull request metadata (filenames, commit and file SHAs, etc.), basic account data (id, username, email, etc.), and the access token you authorized.  Access permissions are inherited from GitHub and rechecked every half hour and all data is always transmitted across secure connections.  The access token is kept private at all times and used only to access GitHub on your behalf.  We will never use the token to peek at your repository without your explicit written authorization (e.g., to debug a thorny issue you're seeing).
+You bet!  First, we never store your source code on our servers&mdash;the client fetches it directly from GitHub into the browser over a secure HTTPS connection.  The only data we store on our servers are comments (including drafts), pull request metadata (filenames, commit and file SHAs, etc.), basic account data (id, username, email, etc.), and the access token you authorized.  Access is controlled via a set of standalone security rules enforced directly by the database. 
+ Access permissions are inherited from GitHub and rechecked every half hour and all data is always transmitted across secure connections.  The access token is additionally kept encrypted at rest with a key known only to our server and used only to access GitHub on your behalf.  We will never use the token to peek at your repository contents without your explicit written authorization (e.g., to debug a thorny issue you're seeing).
 
 If you need more details about our security architecture or have any other concerns we can address, please [get in touch](mailto:support@reviewable.io).
 
