@@ -186,6 +186,7 @@ The `review` variable is predefined, and holds a bunch of information about the 
     ],
     number: 44,
     numCommits: 3,
+    creationTimestamp: 1436825000000,  // added recently, it could be missing for older reviews
     target: {owner: 'pkaminski', repo: 'sample', branch: 'work'},
     source: {owner: 'pkaminski', repo: 'sample', branch: 'pkaminski-patch-9'}
   },
