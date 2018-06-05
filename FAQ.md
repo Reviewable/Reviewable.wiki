@@ -157,7 +157,7 @@ You'll see code that replicates Reviewable's default algorithm and you can selec
   // optionally, per-file per-revision flags to override reviewed status (defaults to reviewers.length >= 1)
   // (it's OK to just augment the input files structure with reviewed flags and return the whole thing here)
   files: [
-    {path: 'LICENSE', revisions: [key: 'r1', reviewed: true]}
+    {path: 'LICENSE', revisions: [ {key: 'r1', reviewed: true} ]}
   ]
 }
 ```
