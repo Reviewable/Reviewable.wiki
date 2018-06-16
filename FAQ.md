@@ -175,7 +175,9 @@ The `review` variable is predefined, and holds a bunch of information about the 
       // e.g., numFilesReviewedByAtLeast[2] is the number of file reviewed by at least 2 people
   },
   pullRequest: {
+    number: 44,
     author: {username: 'pkaminski'},
+    creationTimestamp: 1436825000000,  // added recently, it could be missing for older reviews
     assignees: [
       // A user is participating iff they commented or reviewed a file.
       {username: 'pkaminski-test', participating: true},
@@ -184,9 +186,12 @@ The `review` variable is predefined, and holds a bunch of information about the 
     requestedReviewers: [
       {username: 'pkaminski-test', participating: true}
     ],
-    number: 44,
+    "approvals": {
+      // Keys are usernames, values are one of 'commented', 'approved', 'requested_changes', 'dismissed', 'pending'.
+      "pkaminski": "commented",
+      "pkaminski-test": "dismissed"
+    },
     numCommits: 3,
-    creationTimestamp: 1436825000000,  // added recently, it could be missing for older reviews
     target: {owner: 'pkaminski', repo: 'sample', branch: 'work'},
     source: {owner: 'pkaminski', repo: 'sample', branch: 'pkaminski-patch-9'}
   },
