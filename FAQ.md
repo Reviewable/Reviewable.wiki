@@ -187,7 +187,7 @@ The `review` variable is predefined, and holds a bunch of information about the 
       {username: 'pkaminski-test', participating: true}
     ],
     "approvals": {
-      // Keys are usernames, values are one of 'commented', 'approved', 'requested_changes', 'dismissed', 'pending'.
+      // Keys are usernames, values are one of 'commented', 'approved', 'requested_changes', 'dismissed'.
       "pkaminski": "commented",
       "pkaminski-test": "dismissed"
     },
