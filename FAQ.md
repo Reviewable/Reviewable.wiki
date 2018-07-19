@@ -158,7 +158,8 @@ You'll see code that replicates Reviewable's default algorithm and you can selec
   // (it's OK to just augment the input files structure with reviewed flags and return the whole thing here)
   files: [
     {path: 'LICENSE', revisions: [ {key: 'r1', reviewed: true} ]}
-  ]
+  ],
+  disableGitHubApprovals: false          // if true Approve and Request changes will be disabled in UI
 }
 ```
 
