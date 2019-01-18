@@ -1,1 +1,1 @@
-The FAQ that used to be here has been deprecated in favor of the [user guide](https://docs.reviewable.io).
+The FAQ that used to be here has been replaced by the [user guide](https://docs.reviewable.io).
